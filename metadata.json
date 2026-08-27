@@ -1,0 +1,6 @@
+{
+  "name": "Naka's Best Premium Briquettes",
+  "description": "Full-stack ERP, inventory, production tracking, PWA e-commerce, and Gemini AI business intelligence for Naka's Best Premium Briquettes in Uganda.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

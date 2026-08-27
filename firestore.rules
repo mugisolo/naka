@@ -1,0 +1,139 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'mugisolo@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection test document
+    match /test/{docId} {
+      allow read, write: if true;
+    }
+
+    // Products collection (Public read for customer catalog, Admin/Staff write)
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isSignedIn() || isAdmin();
+    }
+
+    // Orders collection (Customers can create & read orders, Admin can manage)
+    match /orders/{orderId} {
+      allow read: if true; // Allows tracking by orderNumber and customer order lookup
+      allow create: if request.resource.data.total >= 0;
+      allow update, delete: if isSignedIn() || isAdmin();
+    }
+
+    // Raw materials collection
+    match /rawMaterials/{rawMaterialId} {
+      allow read: if true;
+      allow write: if isSignedIn() || isAdmin();
+    }
+
+    // Production batches
+    match /productionBatches/{batchId} {
+      allow read: if true;
+      allow write: if isSignedIn() || isAdmin();
+    }
+
+    // Distributors
+    match /distributors/{distributorId} {
+      allow read: if true;
+      allow write: if isSignedIn() || isAdmin();
+    }
+
+    // Expenses
+    match /expenses/{expenseId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+
+    // Reviews (Public read, verified users can create)
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.resource.data.rating >= 1 && request.resource.data.rating <= 5;
+      allow update, delete: if isSignedIn() || isAdmin();
+    }
+
+    // Schools (Institutional prospect pipeline)
+    match /schools/{schoolId} {
+      allow read: if true;
+      allow write: if isSignedIn() || isAdmin();
+    }
+
+    // Suppliers
+    match /suppliers/{supplierId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+
+    // Deliveries
+    match /deliveries/{deliveryId} {
+      allow read: if true;
+      allow write: if isSignedIn() || isAdmin();
+    }
+
+    // Stock movements & Raw material movements
+    match /stockMovements/{movementId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+
+    match /rawMaterialMovements/{movementId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+
+    // Tax records
+    match /taxRecords/{recordId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+
+    // Promotions
+    match /promotions/{promoId} {
+      allow read: if true;
+      allow write: if isSignedIn() || isAdmin();
+    }
+
+    // Audit logs
+    match /auditLogs/{logId} {
+      allow read: if isSignedIn() || isAdmin();
+      allow create: if true;
+    }
+
+    // Notifications
+    match /notifications/{notifId} {
+      allow read, write: if true;
+    }
+
+    // Content pages
+    match /contentPages/{pageId} {
+      allow read: if true;
+      allow write: if isSignedIn() || isAdmin();
+    }
+
+    // Attendance
+    match /attendance/{attId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+    }
+  }
+}

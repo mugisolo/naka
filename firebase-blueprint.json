@@ -1,0 +1,208 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with roles and address list",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "OWNER", "FINANCE", "PRODUCTION", "DELIVERY", "DISTRIBUTOR"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE", "SUSPENDED"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "email", "name", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Briquette product SKUs and specs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "description": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "price": { "type": "number" },
+        "stockQuantity": { "type": "number" },
+        "lowStockLevel": { "type": "number" },
+        "burningTime": { "type": "string" },
+        "smokeLevel": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "price", "stockQuantity", "isActive", "category"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer and wholesale briquette purchase orders",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "FAILED", "REFUNDED", "PARTIAL"] },
+        "paymentMethod": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "customerPhone", "status", "paymentStatus", "total", "createdAt", "updatedAt"]
+    },
+    "RawMaterial": {
+      "title": "RawMaterial",
+      "description": "Raw agricultural residues inventory for production",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "unit": { "type": "string" },
+        "quantityInStock": { "type": "number" },
+        "minStockLevel": { "type": "number" },
+        "costPerUnit": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "storageLocation": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "unit", "quantityInStock", "costPerUnit"]
+    },
+    "ProductionBatch": {
+      "title": "ProductionBatch",
+      "description": "Factory manufacturing run record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "batchNumber": { "type": "string" },
+        "productionDate": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "totalQuantity": { "type": "number" },
+        "bagsProduced": { "type": "number" },
+        "productionCost": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "batchNumber", "productionDate", "productId", "totalQuantity", "bagsProduced"]
+    },
+    "Distributor": {
+      "title": "Distributor",
+      "description": "Registered retail distributor and depot location",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "gpsLat": { "type": "number" },
+        "gpsLng": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "registrationFee": { "type": "number" },
+        "totalOrders": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "phone", "location", "gpsLat", "gpsLng", "isActive"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operating expenditure entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "enteredBy": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "date", "category", "description", "amount", "paymentMethod", "enteredBy"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer feedback and ratings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "productId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "isApproved": { "type": "boolean" },
+        "verifiedPurchase": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "userName", "productId", "rating", "comment", "isApproved"]
+    },
+    "School": {
+      "title": "School",
+      "description": "Institutional prospect or contracted school client",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "contactName": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "studentCount": { "type": "number" },
+        "currentFuel": { "type": "string" },
+        "estimatedMonthlyConsumptionKg": { "type": "number" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "contactName", "phone", "location", "studentCount", "status"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Catalog of commercial briquette products"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer and business sales orders"
+    },
+    "/rawMaterials/{rawMaterialId}": {
+      "schema": "RawMaterial",
+      "description": "Raw material inventory levels"
+    },
+    "/productionBatches/{batchId}": {
+      "schema": "ProductionBatch",
+      "description": "Factory production logs and yields"
+    },
+    "/distributors/{distributorId}": {
+      "schema": "Distributor",
+      "description": "Distributor and depot retail partners"
+    },
+    "/expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "Operational and raw material expense receipts"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Product ratings and reviews"
+    },
+    "/schools/{schoolId}": {
+      "schema": "School",
+      "description": "School institutional pipeline and consumption data"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and credentials"
+    }
+  }
+}
